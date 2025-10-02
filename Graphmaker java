@@ -1,0 +1,48 @@
+import java.util.*;
+
+public class GraphMaker {
+
+    public static void printBarChart(Map<String, Integer> data) {
+        int maxVal = Collections.max(data.values());
+
+        System.out.println("\n=== Bar Chart ===");
+        for (Map.Entry<String,Integer> entry : data.entrySet()) {
+            System.out.printf("%-10s | ", entry.getKey());
+            int bars = (int) ((entry.getValue() / (double) maxVal) * 50); // scale to 50 chars
+            for (int i=0;i<bars;i++) System.out.print("█");
+            System.out.println(" " + entry.getValue());
+        }
+        System.out.println("================\n");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Map<String, Integer> data = new LinkedHashMap<>();
+        System.out.println("Mini Graph Maker 📊 (CLI) - Java");
+
+        while (true) {
+            System.out.print("Enter label (or 'exit'): ");
+            String label = sc.nextLine();
+            if (label.equalsIgnoreCase("exit")) break;
+
+            System.out.print("Enter value (integer): ");
+            int value = 0;
+            try {
+                value = Integer.parseInt(sc.nextLine());
+            } catch (Exception e) {
+                System.out.println("Invalid value, try again.");
+                continue;
+            }
+
+            data.put(label, value);
+
+            System.out.print("Add more? (y/n): ");
+            String more = sc.nextLine();
+            if (!more.equalsIgnoreCase("y")) break;
+        }
+
+        if (!data.isEmpty()) printBarChart(data);
+        System.out.println("Exiting Mini Graph Maker.");
+        sc.close();
+    }
+}
